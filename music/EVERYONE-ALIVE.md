@@ -13,7 +13,7 @@ The title and the menu are still that one locked phrase. From v53, each stage is
 | 1 Tropical Tides | rock-s01 | 0:30 | ValentinSosnitskiy, grunge guitar, bass and drums. Thick low fuzz, quieter verse, loud chorus, breakdown, lead section, bigger final chorus |
 | 2 Sewer Lair | rock-s02 | 0:20 | BaDoink, industrial rock at 120, darker |
 | 3 Neo Metropolis | rock-s03 | 0:00 | BaDoink, dry hard rock at 130, opens on the chorus |
-| 4 Sunny | rock-s14 | 0:17 | BaDoink, Purple Rock Loop, 150 BPM 60s-style guitar, bass, organ and drums |
+| 4 Sunny | rock-s14 | 0:13 | ValentinSosnitskiy, electric guitar, bass and drums, 120 BPM jam. No organ |
 | 5 Storm Planet | rock-s04 | 0:33 | BaDoink, chordal hard rock, late chorus |
 | 6 Event Horizon | rock-s05 | 0:06 | BaDoink, fast hard rock |
 | 7 Deep Sea Abyss | rock-s06 | 0:31 | BaDoink, drop-D heavy rock |
