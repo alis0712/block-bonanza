@@ -71,6 +71,10 @@ a synth-brass fanfare that lands on the beat, a green/cyan burst and a **$500 x 
 - **Golden Coast Pier**: Sunny's stage is no longer named for a real pier. The backdrop is a gold pier under a warm vaporwave sky, with golden water highlights and a cartoon setting sun that smiles and blinks every few seconds (eyes stay open when Reduce Motion is on).
 - **Themed board frames** (playfield stays a 10×20 grid of round cells): Tropical Tides wave curl, Sewer Lair pipe, Neo Metropolis neon octagon, Sunny surfboard, Storm Planet lightning bolt, Event Horizon gravity warp, Deep Sea Abyss porthole, Gazza swamp log, Crystal Caverns crystal shard, Clockwork Factory gear, Haunted Forest gnarled vine, Tomorrow Park atomic orbit, Sunken Sixties bubble dome, Solaris Keep battlement, Vampire's Tomb gothic coffin. Frame wiggles freeze when Reduce Motion is on.
 
+## v63 additions
+- Sunny's boss stage has its own rock song, BaDoink's Purple Rock Loop at 150 BPM. Neo Metropolis still plays rock-s03. The chorus arrives at 0:17.
+- `game.js` is cache-busted to `v=63`.
+
 ## v60 additions
 - Computer-generated and text-to-speech voices are gone. Bosses and Solaris use wordless human recordings: laughs, grunts, growls, a hiss and a shriek. Nothing they play says a word. The vampire's spoken whisper was dropped because the words could be made out.
 - `game.js` is cache-busted to `v=62`.
