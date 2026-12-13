@@ -1476,7 +1476,7 @@ const stepDur = (ti) => 60 / TRACKS[ti].bpm / 4;
 // Techno vaporwave stays a synth.
 const GP = { live: false, next: 0, step: 0, bus: null, id: '' };
 const GENRE_REC = { pop: 'genre-pop', classical: 'genre-classical' };
-// Menu is the BaDoink riff with the sung part removed. Sunny has his own surf track. The other bosses reuse their world's file.
+// Menu is the BaDoink riff with the sung part removed. Sunny has his own guitar, bass and drum track. The other bosses reuse their world's file.
 const ROCK_FILE = {
   title: 'rock-title', menu: 'rock-menu',
   s01: 'rock-s01', s02: 'rock-s02', s03: 'rock-s03', s04: 'rock-s04', s05: 'rock-s05',
@@ -1541,7 +1541,7 @@ function genreFilePlay(key) {
   if (GR.buf[key]) { genreFileStart(key); return; }
   if (GR.pend[key]) return;
   const base = 'music/' + genreFileName(key);
-  const grab = (ext) => fetch(base + '.' + ext + '?v=63').then((r) => { if (!r.ok) throw new Error(ext); return r.arrayBuffer(); });
+  const grab = (ext) => fetch(base + '.' + ext + '?v=64').then((r) => { if (!r.ok) throw new Error(ext); return r.arrayBuffer(); });
   GR.pend[key] = grab('ogg').catch(() => grab('mp3')).then((ab) => new Promise((res, rej) => {
     A.ctx.decodeAudioData(ab.slice(0), res, rej);
   })).then((b) => {
@@ -7158,7 +7158,7 @@ function drawStore() {
   } else {
     const full = wallet.edition === 'full', rh = Math.min(72, (ah - 52) / GENRES.length);
     fitTxt(full ? 'Bought tracks replace the stage music. Menus stay as they are.' : 'Music shop requires the full version. Vaporwave stays free.', ax + aw / 2, c0 + 6, 12, aw - 8, '#9fe8ff', null);
-    fitTxt('Rock: aceinet, lennartgreen, BaDoink, Seth (CC0); ValentinSosnitskiy (CC BY). Sunny\'s fight: BaDoink Purple Rock.', ax + aw / 2, c0 + 20, 11, aw - 8, '#d8c8ff', null);
+    fitTxt('Rock: aceinet, lennartgreen, BaDoink, Seth (CC0); ValentinSosnitskiy (CC BY). Sunny\'s fight: Valentin guitar, bass and drums.', ax + aw / 2, c0 + 20, 11, aw - 8, '#d8c8ff', null);
     GENRES.forEach((g0, i) => {
       const y = c0 + 34 + i * (rh + 4), owned = wallet.tunes.indexOf(g0.id) >= 0, eq = tuneId() === g0.id, locked = !owned && g0.price > 0 && !full;
       rr(ax, y, aw, rh, 12); ctx.fillStyle = 'rgba(0,10,30,0.6)'; ctx.fill(); ctx.strokeStyle = eq ? '#ffe23d' : 'rgba(0,229,255,0.5)'; ctx.lineWidth = eq ? 3 : 1.5; ctx.stroke();

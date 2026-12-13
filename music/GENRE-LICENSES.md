@@ -57,7 +57,7 @@ Stage performances, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/
 - Menu, ["Rockin Audio Clip"](https://freesound.org/people/BaDoink/sounds/547891/) — distorted guitar, bass and drums at 140 BPM. The original clip also has BaDoink singing. v58 keeps the instruments and removes that vocal. The clip plays twice so the riff comes back, then loops
 - Stage 2, ["Industrial Metal Fusion 120"](https://freesound.org/people/BaDoink/sounds/566057/) — guitar, bass and drums at 120
 - Stage 3, ["Kick 130"](https://freesound.org/people/BaDoink/sounds/579754/) — dry hard rock at 130, D minor
-- Stage 4, Sunny's fight only, ["Purple Rock Loop"](https://freesound.org/people/BaDoink/sounds/561058/) — 150 BPM 60s-style guitar, bass, organ and drums. Not used on any other stage. Chorus at 0:17
+- Stage 4, Sunny's fight only, ["Guitar jam im Am"](https://freesound.org/people/ValentinSosnitskiy/sounds/570516/) by ValentinSosnitskiy — CC BY. Electric guitar, bass and drums he recorded, 120 BPM, A minor and G. No organ. Chorus at 0:13. Not used on any other stage. The Purple Rock Loop is no longer played.
 - Stage 4, ["Hard Rock Loop"](https://freesound.org/people/BaDoink/sounds/524240/) — chordal hard rock
 - Stage 5, ["HardKor2"](https://freesound.org/people/BaDoink/sounds/525136/) — fast hard rock
 - Stage 6, ["Fatter Freddy"](https://freesound.org/people/BaDoink/sounds/560623/) — drop-D heavy rock
