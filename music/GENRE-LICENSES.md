@@ -57,6 +57,7 @@ Stage performances, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/
 - Menu, ["Rockin Audio Clip"](https://freesound.org/people/BaDoink/sounds/547891/) — distorted guitar, bass and drums at 140 BPM. The original clip also has BaDoink singing. v58 keeps the instruments and removes that vocal. The clip plays twice so the riff comes back, then loops
 - Stage 2, ["Industrial Metal Fusion 120"](https://freesound.org/people/BaDoink/sounds/566057/) — guitar, bass and drums at 120
 - Stage 3, ["Kick 130"](https://freesound.org/people/BaDoink/sounds/579754/) — dry hard rock at 130, D minor
+- Stage 4, Sunny's fight only, ["Purple Rock Loop"](https://freesound.org/people/BaDoink/sounds/561058/) — 150 BPM 60s-style guitar, bass, organ and drums. Not used on any other stage. Chorus at 0:17
 - Stage 4, ["Hard Rock Loop"](https://freesound.org/people/BaDoink/sounds/524240/) — chordal hard rock
 - Stage 5, ["HardKor2"](https://freesound.org/people/BaDoink/sounds/525136/) — fast hard rock
 - Stage 6, ["Fatter Freddy"](https://freesound.org/people/BaDoink/sounds/560623/) — drop-D heavy rock
@@ -99,7 +100,7 @@ Wordless boss vocals, all [CC0](https://creativecommons.org/publicdomain/zero/1.
 Files:
 
 - `rock-title` (unchanged from v52), `rock-menu` (v58, same BaDoink clip with the vocal removed)
-- `rock-s01` through `rock-s13`. v57 adds no files. Stages 4, 8, 14 and 17 replay `rock-s03`, `rock-s06`, `rock-s11` and `rock-s13`.
+- `rock-s01` through `rock-s13`, plus `rock-s14` for Sunny's fight only. Stages 8, 14 and 17 still replay `rock-s06`, `rock-s11` and `rock-s13`.
 - `genre-pop.ogg` / `genre-pop.mp3`
 - `genre-classical.ogg` / `genre-classical.mp3`
 - `genre-rock.ogg` / `genre-rock.mp3` is the older single rock bed and is no longer played

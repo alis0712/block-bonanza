@@ -1476,16 +1476,16 @@ const stepDur = (ti) => 60 / TRACKS[ti].bpm / 4;
 // Techno vaporwave stays a synth.
 const GP = { live: false, next: 0, step: 0, bus: null, id: '' };
 const GENRE_REC = { pop: 'genre-pop', classical: 'genre-classical' };
-// Menu is the BaDoink riff with the sung part removed. Boss stages reuse the rock file of the world they follow.
+// Menu is the BaDoink riff with the sung part removed. Sunny has his own surf track. The other bosses reuse their world's file.
 const ROCK_FILE = {
   title: 'rock-title', menu: 'rock-menu',
   s01: 'rock-s01', s02: 'rock-s02', s03: 'rock-s03', s04: 'rock-s04', s05: 'rock-s05',
   s06: 'rock-s06', s07: 'rock-s07', s08: 'rock-s08', s09: 'rock-s09', s10: 'rock-s10',
-  s11: 'rock-s11', s12: 'rock-s12', s13: 'rock-s13',
+  s11: 'rock-s11', s12: 'rock-s12', s13: 'rock-s13', s14: 'rock-s14',
 };
 const GR = { buf: {}, pend: {}, src: null, g: null, key: '', fade: null };
 function tuneId() { const id = wallet.music || 'vapor'; return wallet.tunes && wallet.tunes.indexOf(id) >= 0 ? id : 'vapor'; }
-const ROCK_BY_STAGE = ['s01', 's02', 's03', 's03', 's04', 's05', 's06', 's06', 's07', 's08', 's09', 's10', 's11', 's11', 's12', 's13', 's13'];
+const ROCK_BY_STAGE = ['s01', 's02', 's03', 's14', 's04', 's05', 's06', 's06', 's07', 's08', 's09', 's10', 's11', 's11', 's12', 's13', 's13'];
 function rockSlot() {
   if (state === 'start') return 'title';
   if (state === 'play' || state === 'dying') return ROCK_BY_STAGE[Math.max(0, Math.min(LAST_STAGE, (g && g.stage) | 0))];
@@ -1541,7 +1541,7 @@ function genreFilePlay(key) {
   if (GR.buf[key]) { genreFileStart(key); return; }
   if (GR.pend[key]) return;
   const base = 'music/' + genreFileName(key);
-  const grab = (ext) => fetch(base + '.' + ext + '?v=59').then((r) => { if (!r.ok) throw new Error(ext); return r.arrayBuffer(); });
+  const grab = (ext) => fetch(base + '.' + ext + '?v=63').then((r) => { if (!r.ok) throw new Error(ext); return r.arrayBuffer(); });
   GR.pend[key] = grab('ogg').catch(() => grab('mp3')).then((ab) => new Promise((res, rej) => {
     A.ctx.decodeAudioData(ab.slice(0), res, rej);
   })).then((b) => {
@@ -7158,7 +7158,7 @@ function drawStore() {
   } else {
     const full = wallet.edition === 'full', rh = Math.min(72, (ah - 52) / GENRES.length);
     fitTxt(full ? 'Bought tracks replace the stage music. Menus stay as they are.' : 'Music shop requires the full version. Vaporwave stays free.', ax + aw / 2, c0 + 6, 12, aw - 8, '#9fe8ff', null);
-    fitTxt('Rock: aceinet, lennartgreen, BaDoink, Seth (CC0); ValentinSosnitskiy (CC BY).', ax + aw / 2, c0 + 20, 11, aw - 8, '#d8c8ff', null);
+    fitTxt('Rock: aceinet, lennartgreen, BaDoink, Seth (CC0); ValentinSosnitskiy (CC BY). Sunny\'s fight: BaDoink Purple Rock.', ax + aw / 2, c0 + 20, 11, aw - 8, '#d8c8ff', null);
     GENRES.forEach((g0, i) => {
       const y = c0 + 34 + i * (rh + 4), owned = wallet.tunes.indexOf(g0.id) >= 0, eq = tuneId() === g0.id, locked = !owned && g0.price > 0 && !full;
       rr(ax, y, aw, rh, 12); ctx.fillStyle = 'rgba(0,10,30,0.6)'; ctx.fill(); ctx.strokeStyle = eq ? '#ffe23d' : 'rgba(0,229,255,0.5)'; ctx.lineWidth = eq ? 3 : 1.5; ctx.stroke();
