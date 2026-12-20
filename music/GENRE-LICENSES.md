@@ -80,7 +80,7 @@ Measured and not used in v52, still CC0, so the earlier credits stay findable:
 - dfhadhadghadgjhtokai, ["Guitar swell:solo"](https://freesound.org/s/155458/)
 - CVLTIV8R, ["bass rock riff 4"](https://freesound.org/people/CVLTIV8R/sounds/799090/)
 
-Which file plays where is in `EVERYONE-ALIVE.md`. Pop still uses the FluidR3 programs from v45. Techno was a synth until v65; the current techno beds are listed below.
+Which file plays where is in `EVERYONE-ALIVE.md`. Techno was a synth until v65; the current techno beds are listed below. Pop was removed in v66.
 
 Wordless boss vocals, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/). No clip contains intelligible speech.
 
@@ -98,6 +98,8 @@ Wordless boss vocals, all [CC0](https://creativecommons.org/publicdomain/zero/1.
 `tools/render-rock-v53.py` builds the stage songs. The title and menu are the v52 renders.
 
 v65 removes Classical from the shop. The classical files are no longer in this folder. Techno is no longer the synth in `game.js`. Each techno bed is a Kevin MacLeod recording, mastered with the same phone EQ and -12.5 LUFS as the rock beds. `tools/render-techno-v65.py` builds them.
+
+v66 removes Pop from the shop. The pop files are no longer in this folder.
 
 Techno, all by Kevin MacLeod (incompetech.com), licensed under [Creative Commons: By Attribution 4.0](http://creativecommons.org/licenses/by/4.0/). Instrumental. No organ and no bagpipes.
 
@@ -126,5 +128,4 @@ Files:
 - `rock-title` (unchanged from v52), `rock-menu` (v58, same BaDoink clip with the vocal removed)
 - `rock-s01` through `rock-s13`, plus `rock-s14` for Sunny's fight only. Stages 8, 14 and 17 still replay `rock-s06`, `rock-s11` and `rock-s13`.
 - `techno-title`, `techno-menu`, and `techno-s01` through `techno-s17`. Each stage and each boss has its own file.
-- `genre-pop.ogg` / `genre-pop.mp3`
 - `genre-rock.ogg` / `genre-rock.mp3` is the older single rock bed and is no longer played
