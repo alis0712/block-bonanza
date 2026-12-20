@@ -80,7 +80,7 @@ Measured and not used in v52, still CC0, so the earlier credits stay findable:
 - dfhadhadghadgjhtokai, ["Guitar swell:solo"](https://freesound.org/s/155458/)
 - CVLTIV8R, ["bass rock riff 4"](https://freesound.org/people/CVLTIV8R/sounds/799090/)
 
-Which file plays where is in `EVERYONE-ALIVE.md`. Pop and classical still use the FluidR3 programs from v45. Techno is still the synth in `game.js`.
+Which file plays where is in `EVERYONE-ALIVE.md`. Pop still uses the FluidR3 programs from v45. Techno was a synth until v65; the current techno beds are listed below.
 
 Wordless boss vocals, all [CC0](https://creativecommons.org/publicdomain/zero/1.0/). No clip contains intelligible speech.
 
@@ -95,12 +95,36 @@ Wordless boss vocals, all [CC0](https://creativecommons.org/publicdomain/zero/1.
 - Gazza's snarl, AuDRoger, ["Snarl 1"](https://freesound.org/people/AuDRoger/sounds/471145/)
 - Gazza's growl, Joao_Janz, ["Creature Throat Growl 1_3"](https://freesound.org/people/Joao_Janz/sounds/483823/)
 
-`tools/render-rock-v53.py` builds the stage songs. The title and menu are the v52 renders. Techno stays a synth in `game.js`.
+`tools/render-rock-v53.py` builds the stage songs. The title and menu are the v52 renders.
+
+v65 removes Classical from the shop. The classical files are no longer in this folder. Techno is no longer the synth in `game.js`. Each techno bed is a Kevin MacLeod recording, mastered with the same phone EQ and -12.5 LUFS as the rock beds. `tools/render-techno-v65.py` builds them.
+
+Techno, all by Kevin MacLeod (incompetech.com), licensed under [Creative Commons: By Attribution 4.0](http://creativecommons.org/licenses/by/4.0/). Instrumental. No organ and no bagpipes.
+
+- Title, "Newer Wave" — synths and drums, 110 BPM. Chorus at 0:05
+- Menu, "Disco Lounge" — synths, drum kit, vibraphone and strings, 109 BPM. Chorus at 0:09
+- Stage 1, "Disco Medusae" — percussion, bass, synths, clavinet and guitar, 115 BPM. Chorus at 0:07
+- Stage 2, "Electrodoodle" — synths and drum kit, 120 BPM. Chorus at 0:12
+- Stage 3, "Realizer" — synths and drums, 125 BPM. Chorus at 0:15
+- Stage 4, Sunny, "Who Likes to Party" — synths, drum kit, strings, guitar and horns, 117 BPM. Chorus at 0:18
+- Stage 5, "Ether Disco" — drum kit, bass, wah guitar, strings and glockenspiel, 120 BPM. Chorus at 0:21
+- Stage 6, "Laser Groove" — synths and drums, 140 BPM. Chorus at 0:24
+- Stage 7, "Getting it Done" — synths and drums, 135 BPM. Chorus at 0:27
+- Stage 8, Gazza, "Basic Implosion" — drums, bass and synth, 95 BPM. Chorus at 0:30
+- Stage 9, "Fantasia Fantasia" — synths, drums and guitar, 118 BPM. Chorus at 0:33
+- Stage 10, "Super Power Cool Dude" — synths and drums, 110 BPM. Chorus at 0:36
+- Stage 11, "Stringed Disco" — drum kit, bass, strings, electric piano and wah guitar, 118 BPM. Chorus at 0:39
+- Stage 12, "Son of a Rocket" — synths and percussion, 110 BPM. Chorus at 0:42
+- Stage 13, "Funky Chunk" — bass, electric piano, drums, guitar, synth and horns, 115 BPM. Chorus at 0:45
+- Stage 14, Maw, "Raving Energy" — synths and percussion, 122 BPM. Chorus at 0:48
+- Stage 15, "Overcast" — bass, drum kit, synth, guitar, piano and percussion, 120 BPM. Chorus at 0:51
+- Stage 16, "Voxel Revolution" — synths and percussion, 122 BPM. Chorus at 0:54
+- Stage 17, Vampire, "Latin Industries" — synths and percussion, 122 BPM. Chorus at 0:57
 
 Files:
 
 - `rock-title` (unchanged from v52), `rock-menu` (v58, same BaDoink clip with the vocal removed)
 - `rock-s01` through `rock-s13`, plus `rock-s14` for Sunny's fight only. Stages 8, 14 and 17 still replay `rock-s06`, `rock-s11` and `rock-s13`.
+- `techno-title`, `techno-menu`, and `techno-s01` through `techno-s17`. Each stage and each boss has its own file.
 - `genre-pop.ogg` / `genre-pop.mp3`
-- `genre-classical.ogg` / `genre-classical.mp3`
 - `genre-rock.ogg` / `genre-rock.mp3` is the older single rock bed and is no longer played
