@@ -71,6 +71,10 @@ a synth-brass fanfare that lands on the beat, a green/cyan burst and a **$500 x 
 - **Golden Coast Pier**: Sunny's stage is no longer named for a real pier. The backdrop is a gold pier under a warm vaporwave sky, with golden water highlights and a cartoon setting sun that smiles and blinks every few seconds (eyes stay open when Reduce Motion is on).
 - **Themed board frames** (playfield stays a 10×20 grid of round cells): Tropical Tides wave curl, Sewer Lair pipe, Neo Metropolis neon octagon, Sunny surfboard, Storm Planet lightning bolt, Event Horizon gravity warp, Deep Sea Abyss porthole, Gazza swamp log, Crystal Caverns crystal shard, Clockwork Factory gear, Haunted Forest gnarled vine, Tomorrow Park atomic orbit, Sunken Sixties bubble dome, Solaris Keep battlement, Vampire's Tomb gothic coffin. Frame wiggles freeze when Reduce Motion is on.
 
+## v66 additions
+- Pop is gone from the music shop. A saved `pop` choice, or `?music=pop`, falls back to vaporwave. The shop now offers Vaporwave, Indie Rock, and Techno.
+- `game.js` is cache-busted to `v=66`.
+
 ## v65 additions
 - Classical is gone from the music shop. A saved `classical` choice, or `?music=classical`, falls back to vaporwave.
 - Techno is a shop option again, and `?music=techno` plays it for the visit. The title, the menu, and all 17 stages each have their own electropop song. Boss stages are their own files, louder and harder than the stage before them.
@@ -248,7 +252,7 @@ with a soft wave crash each time someone catches a wave.
 
 All backgrounds are drawn procedurally on canvas: static scenery is pre-rendered once, and only the moving parts animate.
 
-Playtest links (this visit only: they do not write `bb_reach`, the wallet, or scores, and they do not pay the victory bonus): `?stage=N` (1–17) starts that stage immediately, e.g. https://alis0712.github.io/block-bonanza/?stage=17. `?unlock=all` opens every stage in the stage select, e.g. https://alis0712.github.io/block-bonanza/?unlock=all. `?boss=surfer`, `?boss=gator`, `?boss=maw` and `?boss=vampire` jump straight to a boss fight. `?music=rock` plays the rock beds for this visit only, e.g. https://alis0712.github.io/block-bonanza/?music=rock and https://alis0712.github.io/block-bonanza/?music=rock&stage=1. `?music=techno` does the same for the techno beds. `?music=classical` falls back to vaporwave.
+Playtest links (this visit only: they do not write `bb_reach`, the wallet, or scores, and they do not pay the victory bonus): `?stage=N` (1–17) starts that stage immediately, e.g. https://alis0712.github.io/block-bonanza/?stage=17. `?unlock=all` opens every stage in the stage select, e.g. https://alis0712.github.io/block-bonanza/?unlock=all. `?boss=surfer`, `?boss=gator`, `?boss=maw` and `?boss=vampire` jump straight to a boss fight. `?music=rock` plays the rock beds for this visit only, e.g. https://alis0712.github.io/block-bonanza/?music=rock and https://alis0712.github.io/block-bonanza/?music=rock&stage=1. `?music=techno` does the same for the techno beds. `?music=classical` and `?music=pop` fall back to vaporwave.
 
 Also: ghost piece, lock delay, SRS wall kicks, particles and screen shake, animated backgrounds and a procedural techno
 track per stage, top-10 best scores with initials, wallet and store items (all saved on the device).

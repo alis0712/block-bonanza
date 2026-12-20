@@ -153,7 +153,7 @@ let reach = 0; // highest stage index the stage select may start (0 = stage 1). 
 const TEST_Q = (() => { try { return new URLSearchParams(location.search); } catch (e) { return new URLSearchParams(); } })();
 const TEST_STAGE = (() => { const n = parseInt(TEST_Q.get('stage'), 10); return n >= 1 && n <= LAST_STAGE + 1 ? n : 0; })();
 const UNLOCK_ALL = TEST_Q.get('unlock') === 'all';
-const TEST_MUSIC = (() => { const m = TEST_Q.get('music'); return m === 'rock' || m === 'techno' || m === 'classical' ? m : ''; })(); // page-load music test. classical falls back to vaporwave.
+const TEST_MUSIC = (() => { const m = TEST_Q.get('music'); return m === 'rock' || m === 'techno' || m === 'classical' || m === 'pop' ? m : ''; })(); // page-load music test. classical and pop fall back to vaporwave.
 const SANDBOX = TEST_STAGE > 0 || UNLOCK_ALL || !!TEST_Q.get('boss') || !!TEST_MUSIC; // v44: ?boss= is a test link too, so it must not write saves
 const stageOpen = (i) => UNLOCK_ALL || i <= reach;
 function noteReach(i) { if (SANDBOX) return; i = i | 0; if (i > reach && i <= LAST_STAGE) { reach = i; store.set('bb_reach', reach); } }
@@ -1472,9 +1472,8 @@ const M = { timer: null, next: 0, step: 0, stage: 0, track: 0, E: null, pending:
 function ensureEngine() { if (!M.E && A.ctx) { M.E = makeMusic(A.ctx, A.mus, A.sfx); M.E.setTrack(M.track, A.ctx.currentTime); } return M.E; }
 const stepDur = (ti) => 60 / TRACKS[ti].bpm / 4;
 // v49: a bought rock selection replaces the vaporwave bed on the start screen, the menu, the map and every stage.
-// Rock and techno are several performed recordings. Pop stays one track, and only during play.
+// Rock and techno are several performed recordings.
 const GP = { live: false, next: 0, step: 0, bus: null, id: '' };
-const GENRE_REC = { pop: 'genre-pop' };
 function fileTune() { const id = tuneId(); return id === 'rock' || id === 'techno'; }
 // Menu is the BaDoink riff with the sung part removed. Sunny has his own guitar, bass and drum track. The other bosses reuse their world's file.
 const ROCK_FILE = {
@@ -1510,14 +1509,13 @@ function genreKey() {
   if (id === 'vapor') return '';
   if (id === 'rock') return 'rock:' + rockSlot();
   if (id === 'techno') return 'techno:' + technoSlot();
-  if (state === 'play' || state === 'dying') return id;
   return '';
 }
 function genreWanted() { return !!genreKey(); }
 function genreFileName(key) {
   if (key.indexOf('rock:') === 0) return ROCK_FILE[key.slice(5)] || '';
   if (key.indexOf('techno:') === 0) return TECHNO_FILE[key.slice(7)] || '';
-  return GENRE_REC[key] || '';
+  return '';
 }
 function genreStopOne(src, g, fade) {
   if (!src || !A.ctx) return;
@@ -1542,8 +1540,7 @@ function genreFileStart(key) {
   const t = A.ctx.currentTime, fade = prev ? 0.45 : 0.2;
   src.buffer = GR.buf[key]; src.loop = true;
   // Rock and techno files are mastered near -12 LUFS. 2.2 matches the vaporwave bus (XM.gain).
-  // Pop stays at 1.05. SFX ducking only touches the vaporwave path.
-  const lvl = (key.indexOf('rock:') === 0 || key.indexOf('techno:') === 0) ? 2.2 : 1.05;
+  const lvl = 2.2;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(lvl, t + fade);
   src.connect(g); g.connect(A.mus);
@@ -1556,7 +1553,7 @@ function genreFilePlay(key) {
   if (GR.buf[key]) { genreFileStart(key); return; }
   if (GR.pend[key]) return;
   const base = 'music/' + genreFileName(key);
-  const grab = (ext) => fetch(base + '.' + ext + '?v=65').then((r) => { if (!r.ok) throw new Error(ext); return r.arrayBuffer(); });
+  const grab = (ext) => fetch(base + '.' + ext + '?v=66').then((r) => { if (!r.ok) throw new Error(ext); return r.arrayBuffer(); });
   GR.pend[key] = grab('ogg').catch(() => grab('mp3')).then((ab) => new Promise((res, rej) => {
     A.ctx.decodeAudioData(ab.slice(0), res, rej);
   })).then((b) => {
@@ -1915,7 +1912,6 @@ const START_CASH = { free: 0, full: 1000 };
 const GENRES = [
   { id: 'vapor', name: 'VAPORWAVE', price: 0, blurb: 'The per-stage soundtrack' },
   { id: 'rock', name: 'INDIE ROCK', price: 8000, blurb: 'Each world keeps its own rock song' },
-  { id: 'pop', name: 'POP', price: 12000, blurb: 'Piano, clean guitar and a hook' },
   { id: 'techno', name: 'TECHNO', price: 15000, blurb: 'Each screen and stage keeps its own electropop song' },
 ];
 function loadWallet() {
@@ -1923,8 +1919,8 @@ function loadWallet() {
   w.cash = Math.max(0, Math.floor(+w.cash || 0)); w.inv = Object.assign({ wipe: 0, bomb: 0 }, w.inv); w.grants = w.grants || {};
   ['auto', 'tropical'].forEach((id) => { if (w.bgs.indexOf(id) < 0) w.bgs.push(id); }); if (w.skins.indexOf('classic') < 0) w.skins.push('classic');
   if (!Array.isArray(w.tunes)) w.tunes = ['vapor']; if (w.tunes.indexOf('vapor') < 0) w.tunes.unshift('vapor');
-  w.tunes = w.tunes.filter((id) => id !== 'classical');
-  if (w.music === 'classical' || !GENRES.some((g0) => g0.id === w.music)) w.music = 'vapor';
+  w.tunes = w.tunes.filter((id) => id !== 'classical' && id !== 'pop');
+  if (w.music === 'classical' || w.music === 'pop' || !GENRES.some((g0) => g0.id === w.music)) w.music = 'vapor';
   if (w.edition !== 'full') w.edition = 'free';
   return w;
 }
@@ -1961,12 +1957,12 @@ let adSkip = 2, adT = 0;
   if (DEV_HOST) { try { const q = new URLSearchParams(location.search).get('edition'); if (q === 'full' || q === 'free') wallet.edition = q; } catch (e) { /* ignore */ } } // v27: dev hosts only
   applyEditionGrant(); saveWallet();
   // ?music=rock or ?music=techno selects that bed and the full edition for this visit only. saveWallet is a no-op while SANDBOX.
-  // ?music=classical is gone: fall back to vaporwave for this visit.
+  // ?music=classical and ?music=pop are gone: fall back to vaporwave for this visit.
   if (TEST_MUSIC === 'rock' || TEST_MUSIC === 'techno') {
     wallet.edition = 'full';
     if (wallet.tunes.indexOf(TEST_MUSIC) < 0) wallet.tunes.push(TEST_MUSIC);
     wallet.music = TEST_MUSIC;
-  } else if (TEST_MUSIC === 'classical') {
+  } else if (TEST_MUSIC === 'classical' || TEST_MUSIC === 'pop') {
     wallet.music = 'vapor';
   }
 })();
@@ -7152,7 +7148,7 @@ function drawStore() {
     });
   } else {
     const full = wallet.edition === 'full', rh = Math.min(72, (ah - 64) / GENRES.length);
-    fitTxt(full ? 'Rock and techno replace the title, menu and stages. Pop replaces the stage.' : 'Music shop requires the full version. Vaporwave stays free.', ax + aw / 2, c0 + 6, 12, aw - 8, '#9fe8ff', null);
+    fitTxt(full ? 'Rock and techno replace the title, menu and stages.' : 'Music shop requires the full version. Vaporwave stays free.', ax + aw / 2, c0 + 6, 12, aw - 8, '#9fe8ff', null);
     fitTxt('Rock: aceinet, lennartgreen, BaDoink, Seth (CC0); ValentinSosnitskiy (CC BY). Sunny\'s fight: Valentin guitar, bass and drums.', ax + aw / 2, c0 + 18, 11, aw - 8, '#d8c8ff', null);
     fitTxt('Techno: Kevin MacLeod (incompetech.com), CC BY.', ax + aw / 2, c0 + 30, 11, aw - 8, '#d8c8ff', null);
     GENRES.forEach((g0, i) => {
