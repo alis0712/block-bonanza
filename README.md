@@ -71,6 +71,10 @@ a synth-brass fanfare that lands on the beat, a green/cyan burst and a **$500 x 
 - **Golden Coast Pier**: Sunny's stage is no longer named for a real pier. The backdrop is a gold pier under a warm vaporwave sky, with golden water highlights and a cartoon setting sun that smiles and blinks every few seconds (eyes stay open when Reduce Motion is on).
 - **Themed board frames** (playfield stays a 10×20 grid of round cells): Tropical Tides wave curl, Sewer Lair pipe, Neo Metropolis neon octagon, Sunny surfboard, Storm Planet lightning bolt, Event Horizon gravity warp, Deep Sea Abyss porthole, Gazza swamp log, Crystal Caverns crystal shard, Clockwork Factory gear, Haunted Forest gnarled vine, Tomorrow Park atomic orbit, Sunken Sixties bubble dome, Solaris Keep battlement, Vampire's Tomb gothic coffin. Frame wiggles freeze when Reduce Motion is on.
 
+## v67 additions
+- Phones keep a steadier frame rate. The canvas stays near 2x, button glows and wobble strips get cheaper when frames stay slow, and mobile draws fewer rain blocks. The title rotation now includes "Optimized for mobile play".
+- `game.js` is cache-busted to `v=67`.
+
 ## v66 additions
 - Pop is gone from the music shop. A saved `pop` choice, or `?music=pop`, falls back to vaporwave. The shop now offers Vaporwave, Indie Rock, and Techno.
 - `game.js` is cache-busted to `v=66`.
