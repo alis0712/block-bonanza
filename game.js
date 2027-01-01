@@ -100,7 +100,7 @@ const TAGLINES = [
   'Now with 37% more blocks!', 'Gravity: still undefeated.', 'Certified rectangle-adjacent.',
   'Your thumbs called. They want a workout.', 'Warning: may cause fist pumps.', 'Blocks fall. You don\'t. Hopefully.',
   'Rated E for Excessively Square.', 'Lines go in. Points come out.', 'Handcrafted by tiny block elves.',
-  'Side effects include MEGA POP!',
+  'Side effects include MEGA POP!', 'Optimized for mobile play',
 ];
 const OVER_JOKES = ['The blocks send their regards.', 'Gravity wins again.', 'That was... a choice.', 'So close! (Probably.)',
   'The stack has achieved sentience.', 'Have you tried NOT stacking to the top?'];
@@ -143,7 +143,9 @@ const CAN_VIB = typeof navigator !== 'undefined' && typeof navigator.vibrate ===
 let userGestured = false; // v27: set by audioUnlock (runs inside every touch/click/key handler)
 const gestured = () => userGestured || !!(navigator.userActivation && navigator.userActivation.hasBeenActive);
 function vib(p) { const k = [0, 0.5, 1, 1.6][settings.hap | 0] || 0; if (k && CAN_VIB && gestured()) { try { navigator.vibrate(Array.isArray(p) ? p.map((v, i) => (i % 2 ? v : Math.round(v * k))) : Math.round(p * k)); } catch (e) { /* ignore */ } } }
-let autoLow = false; const fxLow = () => settings.fx === 'low' || autoLow; // v28: auto lower-detail when frames get slow
+let autoLow = false, qual = 0, slowHold = 0, fastHold = 0; // qual 1/2: adaptive mobile quality when frames stay slow
+const phoneScreen = () => IS_TOUCH || (W > 0 && W <= 520);
+const fxLow = () => settings.fx === 'low' || autoLow || qual >= 1; // v28: auto lower-detail when frames get slow
 const RM = () => !!settings.rm; // v28 reduce motion: no bounce / trails / shake / slow-mo. v32: also freezes the playfield wobble
 const saveSettings = () => store.set('bb_settings', settings);
 let scores = store.get('bb_scores_v2', []);
@@ -1739,7 +1741,9 @@ function drawDanger() {
 let sprites = [];
 const cache = {};
 function layout() {
-  W = window.innerWidth; H = window.innerHeight; DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  const dprCap = qual >= 2 ? 1 : qual >= 1 ? 1.5 : 2; // phones stay near 2; adaptive steps drop the backing store
+  DPR = Math.min(window.devicePixelRatio || 1, dprCap);
   cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
   cv.style.width = W + 'px'; cv.style.height = H + 'px';
   const cs = getComputedStyle(safeEl);
@@ -1757,6 +1761,7 @@ function layout() {
   L.by = Math.round(L.top + L.hudH + (availH - bh) / 2);
   L.sx = L.bx + bw + cell * 0.45; L.sw = cell * 3.35;
   buildSprites(); makeCaches();
+  for (const k in wobbleW) delete wobbleW[k];
 }
 function buildSprites() { const s = Math.max(4, Math.round(L.cell * DPR)); const st = makeSpriteSet(wallet.skin, s); if (settings.cb) cbSymbols(st, s); sprites = roundSet(st, s); cache.sock = null; }
 function roundSet(set, s) { // v28 circular look: every cell sprite becomes a round glossy bubble (symbols stay centered and readable)
@@ -3275,24 +3280,28 @@ function bgTomb(t) {
 }
 // ---- title screen: neon synthwave city
 function bgNeon(t) {
-  ctx.fillStyle = cache.neon; ctx.fillRect(0, 0, W, H);
   const hz = H * 0.62, R = Math.min(W, H) * 0.24;
-  ctx.fillStyle = cache.sun; ctx.beginPath(); ctx.arc(W / 2, hz, R, Math.PI, 0); ctx.fill();
-  ctx.fillStyle = '#3a0b5e';
-  for (let k = 0; k < 6; k++) { const y = hz - R * 0.12 - k * R * 0.14; ctx.fillRect(W / 2 - R, y, R * 2, 2 + k * 0.6); }
+  ctx.drawImage(lay('neonsky', W, H, (x) => {
+    x.fillStyle = lgx(x, 0, H * 0.62, [[0, '#0d0221'], [0.55, '#3a0b5e'], [1, '#ff2bd6']]); x.fillRect(0, 0, W, H);
+    x.fillStyle = lgx(x, H * 0.4, H * 0.62, [[0, '#ffe66d'], [1, '#ff2b8a']]); x.beginPath(); x.arc(W / 2, hz, R, Math.PI, 0); x.fill();
+    x.fillStyle = '#3a0b5e';
+    for (let k = 0; k < 6; k++) { const y = hz - R * 0.12 - k * R * 0.14; x.fillRect(W / 2 - R, y, R * 2, 2 + k * 0.6); }
+  }), 0, 0, W, H);
   const cols = ['#24073f', '#120226'];
   for (let l = 0; l < 2; l++) {
     const arr = BG.bld[l], off = (t * (l ? 22 : 10)) % arr.total;
-    ctx.fillStyle = cols[l];
-    for (const b of arr) { let x = b.x - off; if (x + b.w < 0) x += arr.total; if (x > W) continue; ctx.fillRect(x, hz - b.h, b.w, b.h); }
-    if (l === 1) {
-      ctx.fillStyle = 'rgba(255,230,109,0.55)';
-      for (const b of arr) {
-        let x = b.x - off; if (x + b.w < 0) x += arr.total; if (x > W) continue;
-        for (let wy = hz - b.h + 8; wy < hz - 8; wy += 14) for (let wx = 6; wx < b.w - 6; wx += 12)
-          if (hash(b.x + wx * 3 + wy) > 0.72) ctx.fillRect(x + wx, wy, 4, 6);
+    const strip = lay('neonbld' + l, Math.ceil(arr.total), Math.ceil(H), (x) => {
+      x.fillStyle = cols[l];
+      for (const b of arr) x.fillRect(b.x, hz - b.h, b.w, b.h);
+      if (l === 1) {
+        x.fillStyle = 'rgba(255,230,109,0.55)';
+        for (const b of arr) for (let wy = hz - b.h + 8; wy < hz - 8; wy += 14) for (let wx = 6; wx < b.w - 6; wx += 12)
+          if (hash(b.x + wx * 3 + wy) > 0.72) x.fillRect(b.x + wx, wy, 4, 6);
       }
-    }
+    });
+    const first = Math.min(W, arr.total - off), sc = strip.width / arr.total;
+    ctx.drawImage(strip, off * sc, 0, first * sc, strip.height, 0, 0, first, H);
+    if (first < W) ctx.drawImage(strip, 0, 0, (W - first) * sc, strip.height, first, 0, W - first, H);
   }
   ctx.fillStyle = '#0d0221'; ctx.fillRect(0, hz, W, H - hz);
   ctx.strokeStyle = 'rgba(255,43,214,0.75)'; ctx.lineWidth = 1.5; ctx.beginPath();
@@ -4984,7 +4993,25 @@ function bgCastle(t) {
 
 const BGS = [bgTropical, bgSewer, bgMetro, bgStorm, bgHole, bgNeon, bgCandy, bgArcade, bgDesert, bgAbyss, bgCaverns, bgClockwork, bgHaunted, bgTomb, bgPier, bgBillabong, bgPark, bgSea, bgCastle];
 let bgCur = 5, bgPrev = 5, bgFade = 0;
+let bgHold = null;
 function drawBG(t) {
+  if (qual >= 2) {
+    if (!bgHold || bgHold.w !== W || bgHold.h !== H || bgHold.dpr !== DPR) {
+      const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height;
+      bgHold = { c, x: c.getContext('2d'), w: W, h: H, dpr: DPR, t: -1, n: 0 };
+    }
+    bgHold.n++;
+    if (bgHold.t < 0 || bgHold.n % 2 === 1) {
+      const prev = ctx; ctx = bgHold.x;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      if (bgFade > 0) { BGS[bgPrev](t); ctx.globalAlpha = 1 - bgFade; BGS[bgCur](t); ctx.globalAlpha = 1; }
+      else BGS[bgCur](t);
+      ctx = prev; bgHold.t = t;
+    }
+    ctx.drawImage(bgHold.c, 0, 0, W, H);
+    return;
+  }
   if (bgFade > 0) { BGS[bgPrev](t); ctx.globalAlpha = 1 - bgFade; BGS[bgCur](t); ctx.globalAlpha = 1; }
   else BGS[bgCur](t);
 }
@@ -6080,7 +6107,10 @@ window.addEventListener('keydown', (e) => {
 window.addEventListener('keyup', (e) => { if (KEYMAP[e.key]) holdEnd(KEYMAP[e.key]); });
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { if (state === 'play') setPaused(true); musicStop(); if (A.ctx) A.ctx.suspend(); if (silentEl) silentEl.pause(); }
-  else if (A.ctx) { const p = A.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+  else {
+    if (A.ctx) { const p = A.ctx.resume(); if (p && p.catch) p.catch(() => {}); }
+    if (A.unlocked && settings.sound && silentEl && silentEl.paused) { const p = silentEl.play(); if (p && p.catch) p.catch(() => {}); }
+  }
 });
 window.addEventListener('pageshow', () => { if (A.ctx && A.ctx.state !== 'running') { const p = A.ctx.resume(); if (p && p.catch) p.catch(() => {}); } });
 window.addEventListener('click', audioUnlock, true);
@@ -6132,7 +6162,9 @@ function button(id, x, y, w, h, label, color, o) {
     fill = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
     color.forEach((c, i) => fill.addColorStop(i / (color.length - 1), c));
   }
-  if (o.glow !== false && Array.isArray(color)) { ctx.shadowColor = 'rgba(29,233,182,0.55)'; ctx.shadowBlur = 14; }
+  const cheapGlow = phoneScreen() || qual >= 1;
+  if (o.glow !== false && Array.isArray(color) && !cheapGlow) { ctx.shadowColor = 'rgba(29,233,182,0.55)'; ctx.shadowBlur = 14; }
+  if (o.glow !== false && Array.isArray(color) && cheapGlow) { ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(29,233,182,0.28)'; rr(-w / 2, -h / 2, w, h, r); ctx.stroke(); }
   rr(-w / 2, -h / 2, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
   ctx.lineWidth = 3; ctx.strokeStyle = '#03243a'; ctx.stroke();
   rr(-w / 2 + 4, -h / 2 + 4, w - 8, h * 0.36, r * 0.6); ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fill();
@@ -6144,10 +6176,13 @@ function panel(x, y, w, h, stroke) {
   rr(x, y, w, h, 18); ctx.fillStyle = 'rgba(2,20,36,0.88)'; ctx.fill();
   ctx.lineWidth = 3; ctx.strokeStyle = stroke || '#ff2bd6'; ctx.stroke();
 }
+const wobbleW = {};
 function wobblyWord(word, cx, cy, size, t, phase, colors, maxW) {
   ctx.font = font(size, FONT);
   const chars = [...word];
-  let ws = chars.map((ch) => ctx.measureText(ch).width * 1.02);
+  const wk = word + '|' + size;
+  let ws = wobbleW[wk];
+  if (!ws) { ws = chars.map((ch) => ctx.measureText(ch).width * 1.02); wobbleW[wk] = ws; }
   let total = ws.reduce((a, b) => a + b, 0);
   if (maxW && total > maxW) { const k = maxW / total; size *= k; ws = ws.map((w) => w * k); total = maxW; }
   let x = cx - total / 2;
@@ -6168,7 +6203,8 @@ const rain = [];
 function newRain(initial) { return { x: rand(0, W), y: initial ? rand(-H, 0) : rand(-260, -40), vy: 0, rot: rand(0, 6), vr: rand(-4, 4), c: Math.random() * 6 | 0, s: rand(18, 38), rest: 0 }; }
 let bonkCD = 0;
 function updateRain(dt) {
-  if (rain.length < 14) for (let i = 0; i < 14; i++) rain.push(newRain(true));
+  const rainN = phoneScreen() ? 10 : 14;
+  if (rain.length < rainN) for (let i = rain.length; i < rainN; i++) rain.push(newRain(true));
   bonkCD -= dt;
   for (const r of rain) {
     r.vy += 900 * dt; r.y += r.vy * dt; r.rot += r.vr * dt;
@@ -6736,7 +6772,7 @@ try {
 } catch (e) { /* ignore */ }
 const wobSlots = { a: null, b: null };
 function boardWobbleOn() {
-  return !RM() && !osRM && L.cell > 0 && (state === 'play' || state === 'dying' || state === 'over' || state === 'won' || state === 'entry');
+  return qual < 2 && !RM() && !osRM && L.cell > 0 && (state === 'play' || state === 'dying' || state === 'over' || state === 'won' || state === 'entry');
 }
 function wobAmp() { return Math.min(2.2, Math.max(1.25, L.cell * 0.1)); }
 function wobShift(x, y) {
@@ -6786,7 +6822,7 @@ function drawPlayfield() {
   try { bx.filter = 'none'; } catch (e) { /* ignore */ }
   bx.clearRect(0, 0, B.cssW, B.cssH);
   // Sheared strips meet at the shared edge, so the wave is a smooth bend instead of a stair.
-  const stepPx = Math.max(2, Math.round(6 * DPR));
+  const stepPx = Math.max(2, Math.round((qual >= 2 ? 14 : qual >= 1 || phoneScreen() ? 9 : 6) * DPR));
   const snap = (v) => Math.round(v * DPR) / DPR;
   for (let yPx = 0; yPx < A.cv.height; yPx += stepPx) {
     const shPx = Math.min(stepPx, A.cv.height - yPx), yCss = yPx / DPR, shCss = shPx / DPR;
@@ -7519,7 +7555,13 @@ function drawRotate() {
 function frame(now) {
   const rdt = (now - last) / 1000; if (rdt > 0 && rdt < 0.5) fpsS += (1 / rdt - fpsS) * 0.05;
   const rawd = Math.min(0.05, Math.max(0, (now - last) / 1000)), dt = rawd * TS * (slowT > 0 ? 0.4 : 1); slowT = Math.max(0, slowT - rawd); last = now; T += dt;
-  if (state === 'play' && !paused && rdt > 0 && rdt < 0.5) { ftE += (rdt * 1000 - ftE) * 0.02; if (!autoLow && ftE > 24 && g.time > 6) { autoLow = true; floatText('LOW DETAIL ON (AUTO)', W / 2, L.by + L.cell * 3, '#7dffe0', 14, 1.6); } }
+  if (rdt > 0 && rdt < 0.25) {
+    ftE += (rdt * 1000 - ftE) * 0.08;
+    if (ftE > 18) { slowHold += rdt; fastHold = 0; }
+    else if (ftE < 15) { fastHold += rdt; slowHold = 0; }
+    if (slowHold > 0.45 && qual < 2) { qual++; autoLow = true; slowHold = 0; layout(); if (state === 'play') floatText('LOW DETAIL ON (AUTO)', W / 2, L.by + L.cell * 3, '#7dffe0', 14, 1.6); }
+    else if (fastHold > 6 && qual > 0) { qual--; autoLow = qual >= 1; fastHold = 0; layout(); }
+  }
   try {
     for (const k in pressAnim) { pressAnim[k] += dt; if (pressAnim[k] > 0.3) delete pressAnim[k]; }
     if (pending) { pending.t -= dt; if (pending.t <= 0) { const id = pending.id; pending = null; doAction(id); } }
