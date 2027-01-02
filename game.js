@@ -986,7 +986,13 @@ const SOL_ORDER = ['a1', 'a2', 'a3', 'a4', 'a5', 'a6', 'a7', 'a8', 'a9', 'a10', 
 const BOSS_VOX = { surfer: SURF_V, gator: GATOR_V };
 const LINE_V = { surfer: 0.62, gator: 0.6 };
 const SPEC_CACHE = {};
-function bossLineSpec(kind, key) { if (kind === 'solaris' || kind === 'maw') return null; const k = kind + ':' + key; return SPEC_CACHE[k] || (SPEC_CACHE[k] = phraseSpec(Object.assign({ toks: BOSS_LINES[kind][key].t.map((x) => x.filter((y, i) => i < 5 || y)) }, BOSS_VOX[kind]), LINE_V[kind])); }
+function bossLineSpec(kind, key) {
+  if (kind === 'solaris' || kind === 'maw') return null;
+  const line = BOSS_LINES[kind] && BOSS_LINES[kind][key];
+  if (!line || !line.t) return null; // v60 dropped the spoken lines; callers fall back to the recorded sounds
+  const k = kind + ':' + key;
+  return SPEC_CACHE[k] || (SPEC_CACHE[k] = phraseSpec(Object.assign({ toks: line.t.map((x) => x.filter((y, i) => i < 5 || y)) }, BOSS_VOX[kind]), LINE_V[kind]));
+}
 function bossSay(c, t, dest, kind, key) { const who = kind === 'solaris' ? 'sol' : kind; const clip = bossClip(who, key); return clip ? voxPlay(who, clip) : 0; }
 // v21 gator chase: a woody CHOMP (jaw snap + crunchy splinter crackle + thump) and a metallic CLANK with a tooth pinging
 // off (inharmonic struck-metal partials). Original synthesis.
@@ -5255,7 +5261,7 @@ function miniHit(b, d, q) {
     shake(0.4, 8); flashA = 0.3; hurtA = 0.2; showBanner(MB.win[0], MB.win[1], '#ffd23d');
   } else if (b.hp <= 0 && b.kind === 'gator') { // v21: one last greedy bite on the outboard - there go the rest of his teeth
     b.laugh = 0; b.warn = null; g.bats = []; g.wave = null; b.cries++; b.ouch = 0; b.deadT = g.time; gatorLunge(b, { hard: true, fin: true, x: 0.5, what: 'motor' });
-    bossTalk('defeat', LUNGE.chomp + 0.45); setTimeout(() => { if (g.boss === b) sfx.miniDefeat(b.kind); }, 1000 * (LUNGE.chomp + 0.45 + bossLineSpec(b.kind, 'defeat').dur + 0.1));
+    bossTalk('defeat', LUNGE.chomp + 0.45); setTimeout(() => { if (g.boss === b) sfx.miniDefeat(b.kind); }, 1000 * (LUNGE.chomp + 0.45 + ((bossLineSpec(b.kind, 'defeat') || {}).dur || 1.2) + 0.1));
     shake(0.3, 6); flashA = 0.3; hurtA = 0.2; showBanner(MB.win[0], MB.win[1], '#ffd23d');
   } else if (b.hp <= 0 && b.kind === 'maw') {
     b.laugh = 0; b.warn = null; g.bats = []; g.wave = null; b.cries++; b.ouch = 0; b.deadT = g.time; bossTalk('defeat', 0.15); setTimeout(() => { if (g.boss === b) sfx.bubbles(); }, 1200);
