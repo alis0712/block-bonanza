@@ -7276,7 +7276,7 @@ function drawWin() {
   ctx.save(); ctx.translate(W / 2, H / 2); ctx.scale(e, e); ctx.translate(-W / 2, -H / 2);
   panel(px, py, pw, ph, '#ffd23d');
   wobblyWord('YOU WIN!', W / 2, py + 50, Math.min(50, pw / 6), T * 1.3, 0, GOLD.concat(['#ffffff']), pw * 0.9);
-  fitTxt('Count Blockula is toast. All thirteen stages!', W / 2, py + 98, 16, pw * 0.9, '#ffd0d8', null);
+  fitTxt('Count Blockula is toast. All seventeen stages!', W / 2, py + 98, 16, pw * 0.9, '#ffd0d8', null);
   for (let i = 0; i < 5; i++) { const bx = W / 2 + (i - 2) * 34, by = py + 128 + Math.sin(T * 4 + i) * 5; ctx.save(); ctx.translate(bx, by); batPath(ctx, 12, 0.5 + 0.5 * Math.sin(T * 16 + i)); ctx.fillStyle = '#2a0614'; ctx.fill(); ctx.restore(); }
   txt(money(g.score), W / 2, py + 172, Math.min(48, pw / 7), '#5dff9a', '#062a12', 'center', NFONT);
   if (SANDBOX) txt('TEST PLAY. NOT SAVED.', W / 2, py + 208, 14, '#ffd180', '#3a1a00', 'center', NFONT);
